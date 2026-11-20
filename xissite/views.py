@@ -14,7 +14,7 @@ No authentication required for these routes.
 import os
 import requests
 
-from flask import Blueprint, render_template, flash, request
+from flask import Blueprint, render_template, flash, request, current_app
 from flask_wtf import FlaskForm
 from flask_wtf.csrf import CSRFProtect
 from wtforms import (TextAreaField, SubmitField, RadioField, StringField,
@@ -85,6 +85,21 @@ class ContactForm(FlaskForm):
     # Anti-spam fields (not visible to users)
     website = StringField('Website', validators=[Optional()])  # Honeypot
     form_loaded_at = HiddenField()  # Timestamp token
+
+
+# ============================================================================
+# UNDER CONSTRUCTION GATE
+# ============================================================================
+
+@views.before_request
+def under_construction_gate():
+    """
+    While UNDER_CONSTRUCTION is enabled, every public page renders the
+    placeholder instead. Scoped to this blueprint, so login, admin, ops,
+    and API routes keep working.
+    """
+    if current_app.config.get('UNDER_CONSTRUCTION'):
+        return render_template("under_construction.html")
 
 
 # ============================================================================

@@ -10,6 +10,9 @@ os.environ['FLASK_ENV'] = 'development'
 # checked first in get_database_uri(), so this overrides the file-based path
 # and ensures create_database() also targets :memory:).
 os.environ['DATABASE_URL'] = 'sqlite:///:memory:'
+# Existing page tests exercise the real public pages; the under-construction
+# gate is turned on explicitly in test_under_construction.py.
+os.environ['UNDER_CONSTRUCTION'] = 'false'
 
 from xissite import create_app, db as _db
 

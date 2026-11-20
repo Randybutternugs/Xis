@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Tull Hydroponics | Under Construction</title>
+    <meta name="description" content="Tull Hydroponics - Data-driven aeroponic tower systems">
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" href="{{ url_for('static', filename='icons/favicon.svg') }}" type="image/svg+xml">
+    <style>
+        @font-face {
+            font-family: 'pexicomicro-regular-webfont';
+            src: url("{{ url_for('static', filename='fonts/pexicomicro-regular-webfont.woff2') }}") format('woff2'),
+                 url("{{ url_for('static', filename='fonts/pexicomicro-regular-webfont.woff') }}") format('woff');
+            font-display: swap;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body {
+            height: 100%;
+            background-color: #000;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            color: #CFCFCF;
+            text-align: center;
+        }
+
+        .uc-logo {
+            width: min(320px, 70vw);
+            height: auto;
+        }
+
+        .uc-subheading {
+            font-family: 'pexicomicro-regular-webfont', monospace;
+            font-weight: normal;
+            font-size: clamp(1.1rem, 4vw, 1.6rem);
+            letter-spacing: 0.08em;
+            color: #6ABD45;
+        }
+    </style>
+</head>
+<body>
+    <img src="{{ url_for('static', filename='images/Tulllogo.svg') }}" alt="Tull" class="uc-logo">
+    <h2 class="uc-subheading">Under Construction</h2>
+</body>
+</html>

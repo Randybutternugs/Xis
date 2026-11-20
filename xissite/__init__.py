@@ -177,7 +177,14 @@ def create_app():
 
     # Debug mode (auto-detected)
     app.config['DEBUG'] = is_development()
-    
+
+    # Under construction mode: public pages show only the logo and a notice.
+    # Login, admin, ops, webhook, and admin API routes are unaffected.
+    # Set UNDER_CONSTRUCTION=false in app.yaml to restore the full site.
+    app.config['UNDER_CONSTRUCTION'] = (
+        os.environ.get('UNDER_CONSTRUCTION', 'true').strip().lower() != 'false'
+    )
+
     # ========================================================================
     # EXTENSIONS
     # ========================================================================
