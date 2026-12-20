@@ -33,10 +33,15 @@ admin_panel.env.example
 vars.env
 *.db
 
-# Local-only folders on this machine
+# Local-only folders and secrets (virtualenvs, agent tooling, env files)
 xisenv/
+venv/
+env/
 .playwright-mcp/
 .superpowers/
+.claude/
+.env
+*.env
 
 # Not needed at runtime: tests, docs, Markdown, config templates, local scripts
 tests/
