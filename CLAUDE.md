@@ -48,3 +48,6 @@ Recover any file with `git show <hash>^:<path>`.
 - `836d855`: unused static assets (Flickity carousel, unused font formats and icons, `white.svg`, `fill SS.png`, a duplicate root `Rhombus sprout.svg`). The brand sources `Tull.PNG`, `Schematic.png` and `HelveticaNeueLTPro-Md.otf` were moved to `C:\Users\adoni\Desktop\TullSite-assets\` on the owner's PC.
 - `3c1f732`: `seed_users.py` (one-time script that wiped all users).
 - `ccec08a`: finished specs and plans from 2026-03 and 2026-09.
+- `169d919`: `main.css` sections for the deleted database pages, and the carousel rules.
+- `decb70f`: the 4.4 MB About PNG (now `TullTower_Electronics_running_2.webp`).
+- This cleanup's own design and plan (`docs/superpowers/*/2026-12-20-repo-hygiene*`): find the commit with `git log --diff-filter=D --oneline -- docs/superpowers`.
