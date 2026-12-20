@@ -1069,7 +1069,7 @@ a {
     }
 
     .sell-features li::before {
-        content: "—";
+        content: ">";
         position: absolute;
         left: 0;
         color: #6ABD45;
@@ -2403,7 +2403,7 @@ a {
     }
 
     .sell-features li::before {
-        content: "—";
+        content: ">";
         position: absolute;
         left: 0;
         color: #6ABD45;
