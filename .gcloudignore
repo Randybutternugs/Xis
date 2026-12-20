@@ -32,3 +32,15 @@ admin_panel.env.example
 # Local development secrets and database. Never deploy.
 vars.env
 *.db
+
+# Local-only folders on this machine
+xisenv/
+.playwright-mcp/
+.superpowers/
+
+# Not needed at runtime: tests, docs, Markdown, config templates, local setup script
+tests/
+docs/
+*.md
+*.example
+setup_credentials.py
