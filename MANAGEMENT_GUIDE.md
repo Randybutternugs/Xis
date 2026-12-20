@@ -269,7 +269,7 @@ gcloud app create --region=us-central1
    ```bash
    gcloud app deploy
    ```
-   Every deploy resets the live SQLite database (see [Persistence on App Engine](#persistence-on-app-engine)). Batch changes into one deploy where you can.
+   Every deploy resets the live SQLite database (see [Persistence on App Engine](#persistence-on-app-engine)); TullOps has to recreate employee accounts and pushed items afterwards.
 
 3. **View your site:**
    ```bash
