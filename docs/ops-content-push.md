@@ -3,7 +3,8 @@
 TullSite stores tasks, checklists and notices that TullOps pushes, shows
 each to the right employee at `/ops`, and records what they did. TullOps
 polls those actions back. Auth is the existing `Authorization: Bearer
-<ADMIN_API_KEY>`. Design: `docs/superpowers/specs/2026-09-20-ops-content-push-design.md`.
+<ADMIN_API_KEY>`. Original design spec (removed from the tree):
+`git show ccec08a^:docs/superpowers/specs/2026-09-20-ops-content-push-design.md`.
 
 ## Push (idempotent)
 

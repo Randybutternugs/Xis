@@ -6,7 +6,8 @@ Two blueprints:
   ops_admin  /api/admin/ops   Bearer key or admin session (require_api_key)
   ops_me     /api/ops         employee/admin browser session + CSRF header
 
-Design: docs/superpowers/specs/2026-09-20-ops-content-push-design.md
+Contract: docs/ops-content-push.md. Original design spec (removed from the tree):
+git show ccec08a^:docs/superpowers/specs/2026-09-20-ops-content-push-design.md
 """
 
 import functools
