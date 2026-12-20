@@ -14,25 +14,41 @@ A Flask-based e-commerce website for Tull Hydroponics, featuring a brutalist des
 
 ## Quick Start
 
+Requires Python 3.10+.
+
 ```bash
-# 1. Install dependencies
+# 1. (Optional) create and activate a virtual environment
+python -m venv venv
+venv\Scripts\activate        # Windows
+source venv/bin/activate     # Linux/Mac
+
+# 2. Install dependencies
 pip install -r requirements.txt
 
-# 2. Set up credentials (creates vars.env)
+# 3. Set up credentials (writes vars.env; or copy vars.env.example and edit it)
 python setup_credentials.py
 
-# 3. Run the server
+# 4. Run the server
 python main.py
 
-# 4. Open http://localhost:5000
-#    Login: admin / admin123
+# 5. Open http://localhost:5000 and log in at /login (default: admin / admin123)
+```
+
+Public pages show the under-construction screen unless `vars.env` sets `UNDER_CONSTRUCTION=false`.
+
+Run the two test suites separately:
+
+```bash
+python -m pytest tests/ -q
+python -m pytest admin_panel/tests/ -q
 ```
 
 ## Documentation
 
-- **[MANAGEMENT_GUIDE.md](MANAGEMENT_GUIDE.md)** - Complete guide for database, users, and deployment
-- **[docs/architecture/xis-architecture-map.html](docs/architecture/xis-architecture-map.html)** - Visual architecture map: system context, request path, routes, flows, data model, security, config (open in a browser)
-- **[README.md](README.md)** - This file (project overview)
+- **[MANAGEMENT_GUIDE.md](MANAGEMENT_GUIDE.md)** - Environment variables, users, database, deployment, Stripe, troubleshooting
+- **[CLAUDE.md](CLAUDE.md)** - Short orientation for coding agents: layout, conventions, what to skip
+- **[docs/ops-content-push.md](docs/ops-content-push.md)** - Contract for TullOps pushing work to employees
+- **[docs/architecture/xis-architecture-map.html](docs/architecture/xis-architecture-map.html)** - Visual architecture map, a snapshot as of 2026-09-20 (open in a browser)
 
 ## Management Scripts
 
@@ -64,165 +80,63 @@ Employees log in at the same `/login` and land on `/ops`.
 ## Project Structure
 
 ```
-tull-website/
-├── main.py                 # Application entry point (gunicorn main:app)
-├── requirements.txt        # Python dependencies
-├── app.yaml               # Google Cloud App Engine config (gitignored; see app.yaml.example)
-├── vars.env               # Local environment (gitignored; see vars.env.example)
-├── setup_credentials.py   # Writes vars.env for local development
-├── MANAGEMENT_GUIDE.md    # Database, users, deployment
-├── README.md              # This file
-├── docs/architecture/     # Visual architecture map (open the .html in a browser)
-├── admin_panel/           # Local admin panel (excluded from App Engine by .gcloudignore)
-├── tests/                 # Site tests: python -m pytest tests/
+TullSite/
+├── main.py                  # Application entry point (gunicorn main:app)
+├── requirements.txt         # Python dependencies
+├── app.yaml.example         # App Engine config template (the real app.yaml is gitignored)
+├── vars.env.example         # Local environment template (the real vars.env is gitignored)
+├── admin_panel.env.example  # Admin panel config template
+├── setup_credentials.py     # Writes vars.env for local development
+├── CLAUDE.md                # Orientation for coding agents
+├── MANAGEMENT_GUIDE.md      # Environment, users, database, deployment, Stripe
+├── README.md                # This file
+├── docs/
+│   ├── ops-content-push.md  # Contract for TullOps pushing work to employees
+│   └── architecture/        # Visual architecture map (open the .html in a browser)
+├── admin_panel/             # Local admin panel for ARCS (never deployed)
+├── tests/                   # Site tests: python -m pytest tests/
 │
-└── xissite/               # Flask application package
-    ├── __init__.py        # App factory, environment detection, migrations, bootstrap admin
-    ├── models.py          # Nine SQLAlchemy models
-    ├── views.py           # Public pages and the contact form
-    ├── auth.py            # Login, /admin, /ops
-    ├── sales.py           # Stripe checkout and webhook
-    ├── admin_api.py       # /api/admin REST API (Bearer key or admin session)
-    ├── spam_guard.py      # Contact-form anti-spam checks
-    ├── email_templates.py # Postmark HTML emails
-    ├── timeutil.py        # UTC normalisation for datetimes read from SQLite
-    ├── clientip.py        # The one rule for a request's client address
-    ├── manage_db.py       # Database CLI (see above)
+└── xissite/                 # Flask application package
+    ├── __init__.py          # App factory, environment detection, migrations, bootstrap admin
+    ├── models.py            # SQLAlchemy models
+    ├── views.py             # Public pages, contact form, under-construction gate
+    ├── auth.py              # Login, /admin, /ops
+    ├── sales.py             # Stripe checkout and webhook
+    ├── admin_api.py         # /api/admin REST API (Bearer key or admin session)
+    ├── ops_api.py           # Ops content: /api/admin/ops for TullOps, /api/ops for employees
+    ├── apiutil.py           # Request-parsing helpers shared by the JSON APIs
+    ├── spam_guard.py        # Contact-form anti-spam checks
+    ├── email_templates.py   # Postmark HTML emails
+    ├── timeutil.py          # UTC normalisation for datetimes read from SQLite
+    ├── clientip.py          # The one rule for a request's client address
+    ├── manage_db.py         # Database CLI (see above)
     │
-    ├── templates/         # Jinja2 templates
+    ├── templates/           # Jinja2 templates
     │   ├── base.html
     │   ├── home.html, about.html, contact.html, sell.html
     │   ├── success.html, cancel.html
     │   ├── loginpage.html
-    │   ├── admin_dashboard.html   # /admin shell; data via static/js/admin_dashboard.js
-    │   └── employee_ops.html      # /ops (placeholder content today)
+    │   ├── under_construction.html  # Every public page while UNDER_CONSTRUCTION is on
+    │   ├── admin_dashboard.html     # /admin shell; data via static/js/admin_dashboard.js
+    │   └── employee_ops.html        # /ops shell; data via static/js/ops.js
     │
     └── static/
         ├── css/main.css, css/dashboard.css
-        ├── js/admin_dashboard.js
-        ├── icons/, images/, fonts/, scripts/
+        ├── js/admin_dashboard.js, js/ops.js
+        └── icons/, images/, fonts/
 ```
 
 ## Deployment
 
-### Local Development
-The app automatically detects local development and loads `vars.env`.
-
-### Google Cloud
-The app automatically detects Google Cloud and uses `app.yaml` environment variables.
-
-```bash
-# Deploy to Google Cloud
-gcloud app deploy
-
-# View logs
-gcloud app logs tail -s default
-```
-
-See [MANAGEMENT_GUIDE.md](MANAGEMENT_GUIDE.md) for complete deployment instructions.
-
-## Local Development
-
-### Prerequisites
-
-- Python 3.10+
-- pip
-
-### Setup
-
-1. **Clone the repository**
-   ```bash
-   git clone <your-repo-url>
-   cd tull-website
-   ```
-
-2. **Create virtual environment**
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # Linux/Mac
-   # or
-   venv\Scripts\activate     # Windows
-   ```
-
-3. **Install dependencies**
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. **Configure environment variables**
-   ```bash
-   cp vars.env.example vars.env
-   # Edit vars.env with your values
-   ```
-
-5. **Run the development server**
-   ```bash
-   python main.py
-   ```
-
-6. **Access the site**
-   - Home: http://localhost:5000
-   - Admin: http://localhost:5000/login
-
-### Testing Stripe Payments
-
-1. Install [Stripe CLI](https://stripe.com/docs/stripe-cli)
-
-2. Forward webhooks to local server:
-   ```bash
-   stripe listen --forward-to localhost:5000/webhook
-   ```
-
-3. Copy the webhook signing secret to `vars.env`
-
-4. Use test card: `4242 4242 4242 4242`
-
-## Google Cloud Deployment
-
-### Prerequisites
-
-- Google Cloud account with billing enabled
-- `gcloud` CLI installed and configured
-
-### Deploy
-
-1. **Update app.yaml**
-   - Replace all placeholder values with production credentials
-   - Update `MAIN_DOMAIN` to your App Engine URL
-
-2. **Deploy to App Engine**
-   ```bash
-   gcloud app deploy
-   ```
-
-3. **Configure Stripe Webhook**
-   - Go to Stripe Dashboard → Webhooks
-   - Add endpoint: `https://YOUR_PROJECT.appspot.com/webhook`
-   - Select events:
-     - `checkout.session.completed`
-     - `checkout.session.async_payment_succeeded`
-     - `checkout.session.async_payment_failed`
-
-4. **View logs**
-   ```bash
-   gcloud app logs tail -s default
-   ```
-
-### Important Notes
-
-- **Database**: This setup uses SQLite stored in `/tmp` which is ephemeral on App Engine. For production, consider migrating to Cloud SQL.
-
-- **Static Files**: Served directly by App Engine for better performance.
-
-- **Custom Domain**: Configure in App Engine settings after deployment.
+Locally the app loads `vars.env`; on App Engine it reads the environment variables in `app.yaml`. Deployment steps, Stripe webhooks, logs and custom domains are in [MANAGEMENT_GUIDE.md](MANAGEMENT_GUIDE.md#deployment-to-google-cloud). The live database is SQLite in `/tmp`, so every deploy resets it.
 
 ## Authentication
 
 The auth system uses database-backed accounts managed by TullOps via the admin API.
 
 **Bootstrap admin** is created on first run from env vars:
-- `ADMIN_BOOTSTRAP_EMAIL` — username/email for initial admin
-- `ADMIN_BOOTSTRAP_PASSWORD` — password (min 10 chars in production)
+- `ADMIN_BOOTSTRAP_EMAIL`: username/email for initial admin
+- `ADMIN_BOOTSTRAP_PASSWORD`: password (min 10 chars in production)
 
 **After bootstrap**, all account management happens through the TullOps admin API (`/api/admin/users`).
 

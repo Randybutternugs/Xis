@@ -1,43 +1,18 @@
 # Tull Hydroponics - Management Guide
 
-This guide covers database management, user administration, deployment, and troubleshooting.
+This guide covers database management, user administration, deployment, and troubleshooting. For local setup (Quick Start) and the project's file layout, see [README.md](README.md).
 
 ---
 
 ## Table of Contents
 
-1. [Quick Start](#quick-start)
-2. [Environment Setup](#environment-setup)
-3. [User Management](#user-management)
-4. [Database Management](#database-management)
-5. [Deployment to Google Cloud](#deployment-to-google-cloud)
-6. [Stripe Configuration](#stripe-configuration)
-7. [Troubleshooting](#troubleshooting)
-
----
-
-## Quick Start
-
-### Local Development
-
-```bash
-# 1. Install dependencies
-pip install -r requirements.txt
-
-# 2. Generate credentials (interactive)
-python setup_credentials.py
-
-# 3. Run the server
-python main.py
-
-# 4. Open http://localhost:5000
-```
-
-### Default Test Credentials (vars.env)
-
-| User Type | Username | Password |
-|-----------|----------|----------|
-| Admin | admin | admin123 |
+1. [Environment Setup](#environment-setup)
+2. [User Management](#user-management)
+3. [Database Management](#database-management)
+4. [Deployment to Google Cloud](#deployment-to-google-cloud)
+5. [Stripe Configuration](#stripe-configuration)
+6. [Troubleshooting](#troubleshooting)
+7. [Security Checklist](#security-checklist)
 
 ---
 
@@ -288,10 +263,13 @@ gcloud app create --region=us-central1
      # ... other variables
    ```
 
+   `app.yaml` is gitignored. On a machine without it, copy the values from the serving version (`gcloud app versions describe <version> --service default --format=json`, field `envVariables`) instead of deploying the example's placeholders, and delete `app.yaml` afterwards.
+
 2. **Deploy:**
    ```bash
    gcloud app deploy
    ```
+   Every deploy resets the live SQLite database (see [Persistence on App Engine](#persistence-on-app-engine)). Batch changes into one deploy where you can.
 
 3. **View your site:**
    ```bash
@@ -394,7 +372,7 @@ Use any future expiry date and any 3-digit CVC.
 
 #### "Invalid credentials" on login
 - Check that the bootstrap admin was created (look for `[SETUP] Bootstrap admin created` in console output)
-- If the database already had users, the bootstrap won't run — manage accounts via the admin API
+- If the database already had users, the bootstrap won't run; manage accounts via the admin API
 - For locked accounts: use `POST /api/admin/users/<id>/activate` to unlock
 
 #### "no such column" errors
@@ -460,35 +438,4 @@ Before going to production:
 
 ---
 
-## File Reference
-
-```
-tull-website/
-├── main.py                 # Application entry point
-├── requirements.txt        # Python dependencies
-├── app.yaml               # Google Cloud configuration
-├── vars.env               # Local environment (DO NOT COMMIT)
-├── vars.env.example       # Environment template
-├── setup_credentials.py   # Credential generator script
-├── MANAGEMENT_GUIDE.md    # This file
-├── README.md              # Project overview
-│
-└── xissite/               # Flask application
-    ├── __init__.py        # App factory & database config
-    ├── models.py          # Database models
-    ├── views.py           # Public routes
-    ├── auth.py            # Login, /admin, /ops
-    ├── sales.py           # Stripe integration
-    ├── admin_api.py       # /api/admin REST API
-    ├── spam_guard.py      # Contact-form anti-spam
-    ├── email_templates.py # Postmark HTML emails
-    ├── timeutil.py        # UTC normalisation for SQLite datetimes
-    ├── clientip.py        # Client address rule
-    ├── manage_db.py       # Database CLI
-    ├── templates/         # HTML templates
-    └── static/            # CSS, JS, images, fonts
-
-admin_panel/               # Local admin panel (never deployed)
-docs/architecture/         # Visual architecture map
-tests/                     # python -m pytest tests/
-```
+For the file layout, see [Project Structure in README.md](README.md#project-structure).
