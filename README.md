@@ -94,6 +94,7 @@ TullSite/
 │   ├── ops-content-push.md  # Contract for TullOps pushing work to employees
 │   └── architecture/        # Visual architecture map (open the .html in a browser)
 ├── admin_panel/             # Local admin panel for ARCS (never deployed)
+├── scripts/                 # build_app_yaml.py: app.yaml from the live version (never deployed)
 ├── tests/                   # Site tests: python -m pytest tests/
 │
 └── xissite/                 # Flask application package

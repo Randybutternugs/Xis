@@ -263,7 +263,7 @@ gcloud app create --region=us-central1
      # ... other variables
    ```
 
-   `app.yaml` is gitignored. On a machine without it, copy the values from the serving version (`gcloud app versions describe <version> --service default --format=json`, field `envVariables`) instead of deploying the example's placeholders, and delete `app.yaml` afterwards.
+   `app.yaml` is gitignored. On a machine without it, run `python scripts/build_app_yaml.py app.yaml.example app.yaml`: it copies every variable from the version currently serving and prints key names only. Never deploy the example's placeholders, never print the live values, and delete `app.yaml` after deploying.
 
 2. **Deploy:**
    ```bash

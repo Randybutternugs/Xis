@@ -25,7 +25,7 @@ Flask site for Tull Hydroponics on Google App Engine (project `xissite-355821`):
 
 ## Deploying
 
-- `app.yaml` is gitignored; only `app.yaml.example` is tracked. Never deploy the example's placeholders. Without an `app.yaml`, rebuild `env_variables` from the serving version, deploy, then delete `app.yaml`.
+- `app.yaml` is gitignored; only `app.yaml.example` is tracked. Never deploy the example's placeholders and never print live values. Without an `app.yaml`, run `python scripts/build_app_yaml.py app.yaml.example app.yaml` (copies the serving version's variables, prints key names only), deploy, then delete `app.yaml`.
 - Production uses SQLite in `/tmp`: every deploy resets the live database (only the bootstrap admin comes back). Batch changes into one deploy.
 - Push to GitHub before deploying, so another machine never deploys older code over it.
 - `.gcloudignore` keeps tests, docs, Markdown and `admin_panel/` out of the upload.

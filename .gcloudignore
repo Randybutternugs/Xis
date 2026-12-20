@@ -38,9 +38,10 @@ xisenv/
 .playwright-mcp/
 .superpowers/
 
-# Not needed at runtime: tests, docs, Markdown, config templates, local setup script
+# Not needed at runtime: tests, docs, Markdown, config templates, local scripts
 tests/
 docs/
+scripts/
 *.md
 *.example
 setup_credentials.py
