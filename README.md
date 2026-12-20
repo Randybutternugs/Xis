@@ -70,7 +70,6 @@ tull-website/
 ├── app.yaml               # Google Cloud App Engine config (gitignored; see app.yaml.example)
 ├── vars.env               # Local environment (gitignored; see vars.env.example)
 ├── setup_credentials.py   # Writes vars.env for local development
-├── seed_users.py          # Wipes and recreates two named local accounts
 ├── MANAGEMENT_GUIDE.md    # Database, users, deployment
 ├── README.md              # This file
 ├── docs/architecture/     # Visual architecture map (open the .html in a browser)
